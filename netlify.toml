@@ -1,3 +1,7 @@
+[build]
+  command = "pnpm run production"
+  publish = "dist"
+
 [build.environment]
   NODE_VERSION = "24"
 
@@ -8,6 +12,7 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "frame-ancestors 'none'"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
 [[redirects]]
@@ -33,3 +38,23 @@
   to = "https://tim.oerlemans.dev/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/blog/2024/wat-te-doen-als-je-vast-zit/"
+  to = "https://oerlemans.substack.com/p/wat-te-doen-als-je-vast-zit"
+  status = 301
+
+[[redirects]]
+  from = "/blog/2024/onbevooroordeelde-nieuwsgierigheid/"
+  to = "https://oerlemans.substack.com/p/onbevooroordeelde-nieuwsgierigheid"
+  status = 301
+
+[[redirects]]
+  from = "/blog/2021-09-22/the-science-of-getting-started/"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/2021-09-23/book-review-breach-of-peace/"
+  to = "/blog/"
+  status = 301

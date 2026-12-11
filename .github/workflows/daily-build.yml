@@ -1,0 +1,24 @@
+name: Dagelijkse build
+
+# Bouwt de site elke ochtend opnieuw, zodat Substack, Letterboxd en Readwise actueel blijven.
+on:
+  schedule:
+    - cron: '15 4 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Start een Netlify-build
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "NETLIFY_BUILD_HOOK ontbreekt, build overgeslagen"
+            exit 0
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"

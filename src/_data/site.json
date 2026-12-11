@@ -3,5 +3,13 @@
   "url": "https://tim.oerlemans.dev",
   "authorName": "Tim Oerlemans",
   "authorUrl": "https://tim.oerlemans.dev",
-  "description": "A personal blog by Tim Oerlemans about software development, books, learning and life."
+  "description": "Tim Oerlemans is scrum master en was ruim tien jaar front-end developer. Hij helpt teams samenwerken als een estafetteploeg en schrijft op Substack over teams, leren en boeken.",
+  "repo": "https://github.com/timoerlemans/timoerlemans.nl",
+  "profiles": [
+    { "text": "LinkedIn", "url": "https://www.linkedin.com/in/timoerlemans" },
+    { "text": "Substack", "url": "https://oerlemans.substack.com" },
+    { "text": "Bluesky", "url": "https://bsky.app/profile/groenoranjerood.bsky.social" },
+    { "text": "Mastodon", "url": "https://mastodon.social/@oerlemans" },
+    { "text": "GitHub", "url": "https://github.com/timoerlemans" }
+  ]
 }

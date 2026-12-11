@@ -1,0 +1,19 @@
+---
+permalink: /en/
+layout: layouts/base.html
+lang: en
+alternate: true
+description: Tim Oerlemans is a scrum master who spent over ten years as a front-end developer. He helps teams work together like a relay team.
+---
+<h1>Teams that run like a relay team.</h1>
+<p class="lead">I’m a scrum master and spent over ten years as a developer. I help teams grow into a way of working where everyone is in sync, trusts each other’s strengths and passes the baton without dropping it. <a href="/werk/" hreflang="nl">How I work</a> <span class="meta">(in Dutch)</span> · <a href="https://www.linkedin.com/in/timoerlemans">LinkedIn</a></p>
+<p class="hob">{{ hobbySentence({ book: readwise[0], film: letterboxd[0], lang: lang, now: build.date }) | safe }}</p>
+
+<h2>Writing</h2>
+<p>{{ i18n[lang].signup.text }}</p>
+{% include "partials/signup.njk" %}
+
+<h2>Recent posts</h2>
+{% set posts = substack.slice(0, 5) %}{% set archive = false %}
+{% include "partials/post-list.njk" %}
+{% if substack.length %}<p><a href="/blog/">{{ i18n[lang].allPosts }}</a></p>{% endif %}

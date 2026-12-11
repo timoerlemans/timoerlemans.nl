@@ -4,47 +4,55 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal website and blog for Tim Oerlemans, built with **11ty (Eleventy) v3** as a static site generator. Deployed to Netlify. Node >= 24.0.0, pnpm as package manager.
+Personal website of Tim Oerlemans (scrum master, former front-end developer), built with **11ty (Eleventy) v3**. Deployed to Netlify at https://tim.oerlemans.dev. Node >= 24.0.0, pnpm as package manager. Spec: `docs/superpowers/specs/2026-12-07-website-redesign-scrum-master-design.md`.
 
 ## Commands
 
 ```bash
-pnpm start          # Development server with hot reload
+pnpm start          # Development server with hot reload → dist/
 pnpm run production # Production build → dist/
-pnpm test           # Run Vitest test suite (single pass)
+pnpm test           # Vitest (single pass), includes real Eleventy builds
 pnpm run lint       # ESLint
 pnpm run lint:fix   # ESLint with auto-fix
+SITE_OFFLINE=1 pnpm run production  # Build without network: every external source is empty
 ```
 
-To run a single test file: `pnpm exec vitest run tests/helpers.test.js`
+To run a single test file: `pnpm exec vitest run tests/hobbies.test.js`
+
+The output directory is passed as `--output=dist` in the package.json scripts, not in `eleventy.config.js`, so tests can build to a temporary directory. A bare `npx eleventy` writes to `_site/`.
 
 ## Architecture
 
 ### Source → Output Flow
 
-11ty reads `src/` and writes to `dist/`. Template engine is **Nunjucks** (`.njk`, `.html`). Markdown front matter uses YAML.
+11ty reads `src/` and writes to `dist/`. Templates are **Nunjucks** (`.njk`, `.html`, and Markdown pre-processed with Nunjucks). `src/src.11tydata.json` sets `lang: nl` and `layout: layouts/page.html` for every page; `robots.njk` and `sitemap.njk` set `layout: false`.
+
+Pages: `index.njk` (NL home), `en/index.njk` (EN home), `werk.md`, `blog.njk`, `now.md`, `404.njk`. Blog posts are not in the repo: they come from the Substack feed at build time.
 
 ### Key Directories
 
-- **`src/_data/`** — Global data available to all templates. `helpers.js` exports nav utility functions; `global.js` generates a build-time asset hash for cache busting. Substack data is part of the planned redesign, not the current checkout.
-- **`src/_includes/layouts/`** — Page layouts. `base.html` is the master layout (inlines critical CSS, includes nav). `page.html` extends it.
-- **`src/assets/css/`** — SCSS source. `critical.scss` and `base.scss` are compiled and **inlined** in `<head>`. Other stylesheet entrypoints compile to `dist/css/`; `fonts.scss` is planned for the redesign. Files prefixed with `_` are SCSS partials (not output).
-- **`src/assets/js/main.js`** — Client-side JS (no bundler). `<time>` date localization and the existing theme toggle.
+- **`src/_lib/`** — Pure, tested helpers. `fetch-source.js` (the only network access: eleventy-fetch with a 5 s time-out, never throws, returns `null` on failure or when `SITE_OFFLINE=1`; cache in `SITE_CACHE_DIR`, default `.cache`), parsers `substack.js`, `letterboxd.js`, `readwise.js` (+ `xml.js`), `hobbies.js` (the hobby sentence, 60-day window), `dates.js` (Europe/Amsterdam formatting), `email.js` (entity-encoded mailto), `html.js`, `cssmin.js`.
+- **`src/_data/`** — Build data. `substack.js`, `letterboxd.js` and `readwise.js` fetch and parse their source and return `[]` on any failure. `readwise.js` reads the token only from `process.env.READWISE_TOKEN`. `build.js` gives the build date, `i18n.json` the NL/EN interface texts, `site.json` the profiles and repo link.
+- **`src/_includes/layouts/`** — `base.html` (head, CSP, Umami, baton, header, footer) and `page.html` (adds the `h1`).
+- **`src/_includes/partials/`** — `signup.njk` (plain HTML form posting to Substack) and `post-list.njk` (`posts`, `archive`).
+- **`src/_includes/css/site.css`** — The only stylesheet. Inlined in `<head>` through the `cssmin` filter (clean-css). No Sass, no CSS nesting.
+- **`src/assets/fonts/`** — Self-hosted Libre Caslon Text (400, 400 italic, 700) with `OFL.txt`.
 
-### CSS build (`build/css.js`)
-
-`setupCssBuild(config)` registers one before-build hook for every stylesheet entrypoint. `critical` and `base` write to the configured includes directory for inlining; other entrypoints write to the output directory’s `css/`. All styles use the same Sass imports and production minification. CSS changes rebuild all entrypoints. Generated includes are excluded from watching, and their Nunjucks cache is invalidated before rendering. Development builds do not emit source maps.
+There is no client-side JavaScript except Umami.
 
 ### 11ty Configuration (`eleventy.config.js`)
 
-Central config handles:
-- **CSS build**: Registers `setupCssBuild(config)`; compilation and delivery are owned by `build/css.js`.
-- **Markdown**: `markdown-it` with `html`, `breaks`, `linkify` enabled; `markdown-it-attrs` plugin for `{.class}` syntax in content.
-- **Filters**: Custom `date` filter (locale-aware via `date-fns`).
+- Filters: `cssmin`, `formatDate(lang, style)`, `entities`.
+- Nunjucks globals: `hobbySentence({ book, film, lang, now })`, `emailLink(address)`.
+- On WSL with the repo under `/mnt/`, the watcher uses polling (no inotify events there).
 
-### Blog
+### Secrets
 
-Current blog posts are Markdown files in `src/blog/`, collected and sorted by `postDate`. The approved redesign replaces them with build-time Substack RSS data; see `docs/superpowers/specs/2026-04-03-website-redesign.md` when implementing that migration.
+`READWISE_TOKEN` lives in `.env` locally (gitignored) and as a Netlify environment variable. It never goes into the repo, logs or output; `fetchSource` never logs headers.
+
+### Deploy
+
+`netlify.toml` sets the build command and the `dist` publish directory, the security headers, the old-domain redirects and the redirects for the four old blog posts. `.github/workflows/daily-build.yml` triggers a Netlify build hook (`NETLIFY_BUILD_HOOK` secret) every day at 04:15 UTC.
 
 ## ESLint Rules
 
@@ -65,38 +73,28 @@ Gebruik de `LSP`-tool voor JS-navigatie (go-to-definition, referenties, diagnost
 
 - **PostToolUse Write/Edit** → `lint-on-edit.sh`: draait automatisch `eslint --fix` op gewijzigde `.js`-bestanden
 
-## Planned Redesign Design System
 
-Spec: `docs/superpowers/specs/2026-04-03-website-redesign.md`
+## Design System
 
-**Dark only** — geen licht/donker toggle.
+Light and dark follow `prefers-color-scheme`; there is no toggle.
 
-### Kleuren (op `#1e1e1e` achtergrond)
+| Token | Licht | Donker | Gebruik |
+|-------|-------|--------|---------|
+| `--paper` | `#f7f3ec` | `#1c1a17` | Achtergrond |
+| `--ink` | `#2a2622` | `#ebe5da` | Koppen, tekst, links |
+| `--muted` | `#5f574e` | `#b3aa99` | Hobbyzin, datums, metadata |
+| `--rule` | `#d8cfc1` | `#38332c` | Scheidingslijnen |
+| `--l1` (rood) | `#c4352c` | `#ff8077` | Estafettekleur 1 |
+| `--l2` (geel/oker) | `#b07d00` | `#f2c14e` | Estafettekleur 2 |
+| `--l3` (groen) | `#2a7d4f` | `#6fd39b` | Estafettekleur 3 |
+| `--l4` (blauw) | `#2459b8` | `#8db4ff` | Estafettekleur 4 |
 
-| Token | Waarde | Contrast | Gebruik |
-|-------|--------|----------|---------|
-| `--color-text-primary` | `#f0f0f0` | 16.5:1 AAA | H1, display koppen |
-| `--color-text-secondary` | `#c8c8c8` | 10.2:1 AAA | Sectiekoppen, postlijsten |
-| `--color-text-body` | `#aaaaaa` | 7.1:1 AAA | Lopende tekst, teasers |
-| `--color-text-muted` | `#999999` | 6.0:1 AA | Uppercase labels |
-| `--color-text-subtle` | `#888888` | 5.1:1 AA | Nav, metadata, datums |
-| `--color-accent` | `#e02020` | — | Links, CTA, rode lijn |
-| `--color-bg` | `#1e1e1e` | — | Paginaachtergrond |
-| `--color-border` | `#2a2a2a` | — | Subtiele scheidingen |
-
-### Typografie
-
-- **Koppen (h1/h2/h3):** Playfair Display (zelf gehost in `src/assets/fonts/`)
-- **Body / UI:** Roboto Slab (zelf gehost in `src/assets/fonts/`)
-- **Essentiële tekst:** minimaal `1rem` (16px)
-- **Niet-essentiële metadata** (datum, labels): `0.875rem` (14px) toegestaan
-
-### WCAG
-
-Minimaal WCAG AA (4.5:1) voor alle tekst. AAA waar haalbaar. Geen tekst kleiner dan 14px.
+- De estafettekleuren zijn decoratief (onderstrepingen, streepjes, de balk bovenaan). Tekst is altijd `--ink` of `--muted`.
+- **Typografie:** één lettertype, Libre Caslon Text, fallback `Georgia, serif`. Koppen bold, de sitenaam italic, datums en metadata italic op 0.875rem. Lopende tekst 1.0625rem, regelhoogte 1.75.
+- **WCAG:** minimaal AA voor tekst (`tests/contrast.test.js` bewaakt `--ink` en `--muted` op `--paper`), focusindicatoren minstens 3:1. Geen tekst kleiner dan 14px.
 
 ## Tests
 
-`tests/helpers.test.js` — nav helper functies (`getLinkActiveState`, `getLinkActiveClass`, `linkIsActiveLink`).
-`build/css.test.js` exercises real Eleventy builds and watching with temporary fixtures.
-Tests for `_data/` utilities live in `tests/`, because Eleventy loads JavaScript files in `_data/` as build data.
+- `tests/build.test.js` — real Eleventy builds: offline (layout and every page) and online with a stubbed global `fetch` fed by `tests/fixtures/`.
+- `tests/{substack,letterboxd,readwise,fetch-source,hobbies,dates,email,cssmin,contrast}.test.js` — the `_lib` helpers and the colour contrast.
+- Tests live in `tests/`, not next to `_data/`, because Eleventy loads every JavaScript file in `_data/` as build data.

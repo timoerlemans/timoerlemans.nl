@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Redesign (scrum master)
+- Nieuwe site in licht en donker (via `prefers-color-scheme`), met Libre Caslon Text als enige, zelf gehoste lettertype en de estafettekleuren als decoratie
+- Nieuwe pagina's: home (NL en EN), /werk/, /blog/, /now/ en een 404-pagina
+- Blogposts komen bij de build uit de Substack-feed; aanmeldformulier voor Substack op home en /blog/
+- /now/ toont de laatste boeken (Readwise) en films (Letterboxd); de homepage een hobbyzin over de laatste 60 dagen
+- Externe bronnen falen stil met een time-out van 5 seconden; `SITE_OFFLINE=1` bouwt zonder netwerk
+- Dagelijkse build via een GitHub Action en een Netlify-buildhook
+- Redirects van de vier oude blogposts naar Substack of /blog/
+- E-mailadres als HTML-entiteiten, tegen scrapers
+
+### Removed
+- Sass-build, dark-mode-toggle en alle client-side JavaScript behalve Umami
+- Google Fonts, webmentions, IndieAuth en de oude blogposts in de repo
+
 ### Security
 - Add SRI hashes to external scripts (#150)
 - Replace WebFont loader with native CSS font-loading (#151)

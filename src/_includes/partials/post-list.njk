@@ -1,0 +1,9 @@
+{%- if posts and posts.length -%}
+<ol class="posts{% if archive %} archive{% endif %}"{% if lang != 'nl' %} lang="nl"{% endif %}>
+{%- for post in posts %}
+  <li><a href="{{ post.url }}">{{ post.title }}</a>{% if archive %} {% endif %}<time datetime="{{ post.date | isoDate }}"{% if lang != 'nl' %} lang="{{ lang }}"{% endif %}>{{ post.date | formatDate(lang, 'short') }}</time>{% if archive and post.teaser %}<p>{{ post.teaser }}</p>{% endif %}</li>
+{%- endfor %}
+</ol>
+{%- else -%}
+<p>{{ i18n[lang].feedFailed | safe }}</p>
+{%- endif -%}

@@ -1,0 +1,9 @@
+---
+title: Blog
+---
+<p>Ik schrijf op <a href="https://oerlemans.substack.com">Substack</a> over teams, leren en boeken. Nieuwe posts per mail ontvangen?</p>
+{% include "partials/signup.njk" %}
+
+<h2>{{ i18n[lang].allPosts }}</h2>
+{% set posts = substack %}{% set archive = true %}
+{% include "partials/post-list.njk" %}

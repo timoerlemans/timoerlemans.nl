@@ -130,4 +130,6 @@ dist
 .DS_Store
 Thumbs.db
 .sass-cache
-src/_includes/css
+
+# Specs en plannen (lokaal)
+docs/

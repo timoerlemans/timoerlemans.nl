@@ -1,0 +1,17 @@
+---
+permalink: /
+layout: layouts/base.html
+alternate: true
+---
+<h1>Teams die lopen als een estafetteploeg.</h1>
+<p class="lead">Ik ben scrum master en was ruim tien jaar developer. Ik help teams naar een samenwerking waarin iedereen op elkaar is ingespeeld, op elkaars kwaliteiten vertrouwt en het stokje soepel doorgeeft. <a href="/werk/">Hoe ik werk</a></p>
+<p class="hob">{{ hobbySentence({ book: readwise[0], film: letterboxd[0], lang: lang, now: build.date }) | safe }}</p>
+
+<h2>Schrijven</h2>
+<p>{{ i18n[lang].signup.text }}</p>
+{% include "partials/signup.njk" %}
+
+<h2>Recente posts</h2>
+{% set posts = substack.slice(0, 5) %}{% set archive = false %}
+{% include "partials/post-list.njk" %}
+{% if substack.length %}<p><a href="/blog/">{{ i18n[lang].allPosts }}</a></p>{% endif %}

@@ -5,8 +5,8 @@
   "type": "module",
   "main": "eleventy.config.js",
   "scripts": {
-    "start": "NODE_ENV=development eleventy --serve",
-    "production": "NODE_ENV=production eleventy",
+    "start": "NODE_ENV=development eleventy --serve --output=dist",
+    "production": "NODE_ENV=production eleventy --output=dist",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "vitest run"
@@ -19,17 +19,14 @@
     "node": ">=24.0.0"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.6",
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-fetch": "^6.0.1",
     "clean-css": "^5.3.3",
-    "date-fns": "^4.4.0",
-    "markdown-it": "^15.0.2",
-    "markdown-it-attrs": "^5.0.1",
-    "modern-normalize": "^3.0.1",
-    "sass": "^1.105.1"
+    "fast-xml-parser": "^5.12.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.12.0",
-    "vitest": "^5.0.3"
+    "eslint": "^10.16.0",
+    "vitest": "^5.1.2"
   }
 }

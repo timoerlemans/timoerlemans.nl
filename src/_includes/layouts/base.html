@@ -1,112 +1,56 @@
-{% set assetHash = global.random() %}
+{%- set t = i18n[lang] -%}
 <!DOCTYPE html>
-<html lang="{{ lang or 'en' }}">
-
+<html lang="{{ lang }}">
 <head>
-    <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' eu.umami.is; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data:; connect-src 'self' eu.umami.is; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' eu.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' eu.umami.is; form-action 'self' https://oerlemans.substack.com https://substack.com; upgrade-insecure-requests">
+    <title>{% if title %}{{ title }} – {% endif %}Tim Oerlemans</title>
     <meta name="author" content="{{ site.authorName }}">
-    <meta name="description" content="{{ site.description }}">
-    <meta name="keywords" content="Tim Oerlemans, front-end, webdeveloper, webdevelopment, front-end webdevelopment, javascript, typescript, angular, react, blog, book reviews, bookrecs, life, adhd, fantasy, science fiction, learning, writing">
+    <meta name="description" content="{{ description or t.description }}">
+    <meta name="keywords" content="Tim Oerlemans, scrum master, agile coach, teamcoach, Tilburg, voormalig front-end developer, schrijven">
     <meta name="robots" content="index,follow">
-    <meta name="googlebot" content="index,follow">
-    <meta name="google-site-verification" content="jMjTF6OAleBAVNBHENj6eyCnpvWA4HBrJboL76VFXQc" />
-    <meta name="google-site-verification" content="bT8IJSWDUWGQmUBZi1HVmfslbUSOFVOIGfmag0CHrBk" />
-    
-    <meta name="theme-color" content="#f10000">
-    {% if canonical %}
-        <link rel="canonical" href="https://tim.oerlemans.dev/blog/{{ canonical }}">
-    {% else %}
-        <link rel="canonical" href="https://tim.oerlemans.dev{{ page.url }}">
-    {% endif %}
-    <title>{%- if title %}{{ title }} - {% endif -%}Tim Oerlemans</title>
-    <style>{% include "css/critical.css" %}</style>
-    <style>{% include "css/base.css" %}</style>
-
-    {# Add facility for pages to declare an array of critical styles #}
-    {% if pageCriticalStyles %}
-        {% for item in pageCriticalStyles %}
-            <style>{% include item %}</style>
-        {% endfor %}
-    {% endif %}
-
-    {# Add facility for pages to declare an array of stylesheet paths #}
-    {% if pageStylesheets %}
-        {% for item in pageStylesheets %}
-            <link rel="stylesheet" media="all" href="{{ item }}?{{ assetHash }}" />
-        {% endfor %}
-    {% endif %}
-
-    <link href="https://github.com/timoerlemans" rel="me">
-    <link href="https://mastodon.social/@oerlemans" rel="me">
-    <link href="mailto:tim@oerlemans.dev" rel="me">
-    <link href="https://www.linkedin.com/in/timoerlemans" rel="me">
-    <link href="https://www.threads.net/@oerlemanstim" rel="me">
-    <link href="https://www.instagram.com/oerlemanstim/" rel="me">
-    <link href="https://www.last.fm/user/TimOerlemans" rel="me">
-    <link href="https://steamcommunity.com/id/timoerlemans/" rel="me">
-    <link href="https://oerlemans.substack.com" rel="me">
-    <link href="https://bsky.app/profile/groenoranjerood.bsky.social" rel="me">
-    <link rel="authorization_endpoint" href="https://indieauth.com/auth">
-    <link rel="webmention" href="https://webmention.io/tim.oerlemans.dev/webmention" />
-    <link rel="pingback" href="https://webmention.io/tim.oerlemans.dev/xmlrpc" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">
-    <script src="/assets/js/main.js" defer></script>
+    <meta name="google-site-verification" content="jMjTF6OAleBAVNBHENj6eyCnpvWA4HBrJboL76VFXQc">
+    <meta name="google-site-verification" content="bT8IJSWDUWGQmUBZi1HVmfslbUSOFVOIGfmag0CHrBk">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {%- if alternate %}
+    <link rel="alternate" hreflang="nl" href="{{ site.url }}/">
+    <link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+    {%- endif %}
+    <link rel="preload" href="/assets/fonts/libre-caslon-text-400.woff2" as="font" type="font/woff2" crossorigin>
+    <style>{% set css %}{% include "css/site.css" %}{% endset %}{{ css | cssmin | safe }}</style>
+    {%- for profile in site.profiles %}
+    <link rel="me" href="{{ profile.url }}">
+    {%- endfor %}
+    <link rel="me" href="{{ "mailto:tim@oerlemans.dev" | entities | safe }}">
     <script defer src="https://eu.umami.is/script.js" data-website-id="6b5a5a34-b2f6-4e32-b181-fab14b35f53e" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous"></script>
 </head>
 <body>
-<a href="#main-content" class="skip-link">Skip to content</a>
-<input class="color-switch-checkbox" id="switch" type="checkbox">
-<div class="body">
-    <header class="header">
-        <div class="logo">
-            <div class="title">
-                <h3 class="header__title">Tim Oerlemans</h3>
-            </div>
-        </div>
-        {% if navigation.items.length > 1 %}
-            <nav aria-label="Main navigation">
-                <ul class="nav__list">
-                    {% for item in navigation.items %}
-                        <li class="nav__item">
-                            {% if helpers.linkIsActiveLink(item.url, page.url) %}
-                                <span class="{{ helpers.getLinkActiveClass(item.url, page.url) | safe }}"> {{ item.text }}</span>
-                            {% else %}
-                                <a class="nav__link {{ helpers.getLinkActiveClass(item.url, page.url) | safe }}"
-                                   href="{{ item.url }}" {{ helpers.getLinkActiveState(item.url, page.url) | safe }}>{{ item.text }}</a>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </nav>
-        {% endif %}
+<a class="skip-link" href="#main-content">{{ t.skip }}</a>
+<div class="baton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+    <header class="site">
+        <a class="name" href="{{ t.home }}">Tim Oerlemans</a>
+        <nav aria-label="{{ t.navLabel }}">
+            {%- for item in t.nav %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.text }}</a>{% endfor %}
+            <a class="lang" href="{{ t.langSwitch.url }}" hreflang="{{ t.langSwitch.hreflang }}" lang="{{ t.langSwitch.hreflang }}">{{ t.langSwitch.text }}<span class="vh">, {{ t.langSwitch.label }}</span></a>
+        </nav>
     </header>
-    <main class="wrapper" id="main-content">
-        <div class="content">
-            {% block content %}
-                <h2>Hi, my name is Tim Oerlemans.</h2>
-                <p>I'm a front-end developer who lives and works in The Netherlands. I strongly believe that the web
-                    should
-                    be
-                    for everyone, and therefore I'm trying to make it as accessible and user-friendly as possible.
-                </p>
-                <p>Currently, I'm doing just that while working at <a href="https://www.vanspaendonck.nl/"
-                                                                      rel="noopener noreferrer"
-                                                                      target="_blank">Van Spaendonck Development</a> in
-                    Tilburg, where I work on products like <a href="https://www.loket.nl/" rel="noopener noreferrer"
-                                                              target="_blank">Loket</a>
-                    and <a href="https://mijn.loket.nl/" rel="noopener noreferrer" target="_blank">MijnLoket</a>.
-                </p>
-            {% endblock %}
-        </div>
+    <main id="main-content">
+        {% block content %}{{ content | safe }}{% endblock %}
     </main>
-    <label class="color-switch" for="switch">
-        <span class="sr-only">Toggle dark mode</span>
-        <span class="slider round"></span>
-    </label>
+    <footer class="site">
+        <ul>
+            {%- for profile in site.profiles %}<li><a href="{{ profile.url }}" rel="me">{{ profile.text }}</a></li>{% endfor %}
+            {%- if site.repo %}<li><a href="{{ site.repo }}">{{ t.source }}</a></li>{% endif %}
+        </ul>
+        {{ t.builtOn }} {{ build.date | formatDate(lang, 'long') }}.
+    </footer>
 </div>
 </body>
 </html>

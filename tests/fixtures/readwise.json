@@ -1,0 +1,10 @@
+{
+  "count": 4,
+  "next": null,
+  "results": [
+    { "id": 1, "title": "Coachen van Agile Teams", "author": "Lyssa Adkins", "category": "books", "source_url": null, "last_highlight_at": "2026-11-30T19:12:00Z" },
+    { "id": 2, "title": "Team Topologies", "author": "Matthew Skelton & Manuel Pais", "category": "books", "source_url": "https://teamtopologies.com/book", "last_highlight_at": "2026-12-02T08:00:00Z" },
+    { "id": 3, "title": "Scrum", "author": "Jeff Sutherland", "category": "books", "source_url": "kindle://book/1", "last_highlight_at": "2026-10-01T10:00:00Z" },
+    { "id": 4, "title": "Zonder Highlights", "author": "Onbekend", "category": "books", "source_url": null, "last_highlight_at": null }
+  ]
+}

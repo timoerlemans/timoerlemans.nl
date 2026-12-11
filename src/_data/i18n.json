@@ -1,0 +1,46 @@
+{
+  "nl": {
+    "description": "Tim Oerlemans is scrum master en was ruim tien jaar front-end developer. Hij helpt teams samenwerken als een estafetteploeg en schrijft op Substack over teams, leren en boeken.",
+    "navLabel": "Hoofdmenu",
+    "nav": [
+      { "text": "Werk", "url": "/werk/" },
+      { "text": "Blog", "url": "/blog/" },
+      { "text": "Now", "url": "/now/" }
+    ],
+    "home": "/",
+    "langSwitch": { "text": "EN", "url": "/en/", "hreflang": "en", "label": "Read in English" },
+    "builtOn": "Gebouwd op",
+    "source": "Broncode",
+    "skip": "Naar de inhoud",
+    "signup": {
+      "text": "Ik schrijf op Substack over teams, leren en boeken. Nieuwe posts per mail ontvangen?",
+      "label": "E-mailadres",
+      "placeholder": "je@email.nl",
+      "button": "Abonneer"
+    },
+    "allPosts": "Alle posts",
+    "feedFailed": "De posts konden even niet worden opgehaald. Je leest ze op <a href=\"https://oerlemans.substack.com\">Substack</a>."
+  },
+  "en": {
+    "description": "Tim Oerlemans is a scrum master who spent over ten years as a front-end developer. He helps teams work together like a relay team and writes on Substack about teams, learning and books.",
+    "navLabel": "Main menu",
+    "nav": [
+      { "text": "Work", "url": "/werk/" },
+      { "text": "Blog", "url": "/blog/" },
+      { "text": "Now", "url": "/now/" }
+    ],
+    "home": "/en/",
+    "langSwitch": { "text": "NL", "url": "/", "hreflang": "nl", "label": "Lees in het Nederlands" },
+    "builtOn": "Built on",
+    "source": "Source code",
+    "skip": "Skip to content",
+    "signup": {
+      "text": "I write on Substack about teams, learning and books, in Dutch. Want new posts by email?",
+      "label": "Email address",
+      "placeholder": "you@email.com",
+      "button": "Subscribe"
+    },
+    "allPosts": "All posts",
+    "feedFailed": "The posts could not be loaded right now. You can read them on <a href=\"https://oerlemans.substack.com\">Substack</a>."
+  }
+}

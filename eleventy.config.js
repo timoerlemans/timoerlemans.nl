@@ -1,50 +1,43 @@
-import { setupCssBuild } from './build/css.js';
-import sortBlogPostsByDate from './src/_utils/sort-blogposts-by-date.js';
-import { format } from 'date-fns';
-import { nl } from 'date-fns/locale/nl';
-import { enUS } from 'date-fns/locale/en-US';
-import markdownIt from 'markdown-it';
-import markdownItAttrs from 'markdown-it-attrs';
+import cssmin from './src/_lib/cssmin.js';
+import { formatDate, isoDate } from './src/_lib/dates.js';
+import { starsHtml } from './src/_lib/letterboxd.js';
+import { hobbySentence } from './src/_lib/hobbies.js';
+import { emailLink, encodeEntities } from './src/_lib/email.js';
+
+// Lokaal staat READWISE_TOKEN in .env; op Netlify is er geen .env en komt het uit de omgeving.
+try {
+    process.loadEnvFile();
+} catch {
+    // geen .env: niets te laden
+}
 
 export default config => {
     // Tell 11ty to use the .eleventyignore and ignore our .gitignore file
     config.setUseGitIgnore(false);
-    setupCssBuild(config);
 
-    // Set directories to pass through to the dist folder
+    // WSL: wijzigingen op een Windows-schijf (/mnt/c) geven geen inotify-events.
+    if (process.platform === 'linux' && process.cwd().startsWith('/mnt/')) {
+        config.setChokidarConfig({ usePolling: true, interval: 300 });
+    }
+
     config.addPassthroughCopy('./src/assets/fonts/');
-    config.addPassthroughCopy('./src/assets/js/');
-    config.addPassthroughCopy('./src/assets/img/');
+    config.addPassthroughCopy({ './src/favicon.svg': 'favicon.svg', './src/apple-touch-icon.png': 'apple-touch-icon.png' });
 
-    config.addCollection('blog',
-        collection => sortBlogPostsByDate(collection));
-
-    const localeMap = { nl, en: enUS };
-    config.addFilter('date', function (date, dateFormat, lang) {
-        const locale = localeMap[lang];
-        return format(date, dateFormat, locale ? { locale } : undefined);
-    });
-
-    // html: true is intentional - content is trusted (site owner only)
-    // Required for: Nunjucks templating in .md files and markdown-it-attrs plugin
-    const mdOptions = {
-        html: true,
-        breaks: true,
-        linkify: true
-    };
-    const markdownLib = markdownIt(mdOptions)
-        .use(markdownItAttrs)
-        .disable('code');
-
-    config.setLibrary('md', markdownLib);
+    config.addFilter('cssmin', cssmin);
+    config.addFilter('formatDate', (date, lang, style) => formatDate(date, lang, style));
+    config.addNunjucksGlobal('hobbySentence', hobbySentence);
+    config.addNunjucksGlobal('emailLink', emailLink);
+    config.addFilter('entities', encodeEntities);
+    config.addFilter('isoDate', isoDate);
+    config.addFilter('stars', starsHtml);
 
     return {
         markdownTemplateEngine: 'njk',
         dataTemplateEngine: 'njk',
         htmlTemplateEngine: 'njk',
         dir: {
-            input: 'src',
-            output: 'dist'
+            // De outputmap (dist) staat in de package.json-scripts, zodat tests een eigen map kunnen kiezen.
+            input: 'src'
         }
     };
 };

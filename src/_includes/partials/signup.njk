@@ -1,0 +1,6 @@
+{%- set t = i18n[lang].signup -%}
+<form class="signup" action="https://oerlemans.substack.com/api/v1/free?nojs=true" method="post">
+  <label for="signup-email">{{ t.label }}</label>
+  <input id="signup-email" name="email" type="email" placeholder="{{ t.placeholder }}" autocomplete="email" required>
+  <button type="submit">{{ t.button }}</button>
+</form>
