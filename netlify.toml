@@ -9,7 +9,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev; object-src 'none'; base-uri 'self'; form-action 'self' oerlemans.substack.com; frame-ancestors 'none'; frame-src oerlemans.substack.com; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is; object-src 'none'; base-uri 'self'; form-action 'self' oerlemans.substack.com; frame-ancestors 'none'; frame-src oerlemans.substack.com; upgrade-insecure-requests"
 
 [[redirects]]
   from = "https://timoerlemans.nl/*"
@@ -48,10 +48,10 @@
 
 [[redirects]]
   from = "/blog/2024/onbevooroordeelde-nieuwsgierigheid/"
-  to = "/blog/"
-  status = 302
+  to = "https://oerlemans.substack.com/p/onbevooroordeelde-nieuwsgierigheid"
+  status = 301
 
 [[redirects]]
   from = "/blog/2024/wat-te-doen-als-je-vast-zit/"
-  to = "/blog/"
-  status = 302
+  to = "https://oerlemans.substack.com/p/wat-te-doen-als-je-vast-zit"
+  status = 301
