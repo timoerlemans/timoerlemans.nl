@@ -16,3 +16,13 @@ updates:
         dependency-type: "development"
     assignees:
       - "timoerlemans"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    assignees:
+      - "timoerlemans"
