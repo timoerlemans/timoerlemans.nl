@@ -26,10 +26,10 @@ To run a single test file: `pnpm exec vitest run tests/helpers.test.js`
 
 ### Key Directories
 
-- **`src/_data/`** — Global data available to all templates. `helpers.js` exports nav utility functions; `global.js` generates a build-time asset hash for cache busting. Substack data is part of the planned redesign, not the current checkout.
+- **`src/_data/`** — Global data available to all templates. `helpers.js` exports nav utility functions; `global.js` generates a build-time asset hash for cache busting. `substack.js` fetches the Substack RSS feed on each build. Data files must have only a default export; with extra named exports Eleventy passes the whole module object to templates.
 - **`src/_includes/layouts/`** — Page layouts. `base.html` is the master layout (inlines critical CSS, includes nav). `page.html` extends it.
-- **`src/assets/css/`** — SCSS source. `critical.scss` and `base.scss` are compiled and **inlined** in `<head>`. Other stylesheet entrypoints compile to `dist/css/`; `fonts.scss` is planned for the redesign. Files prefixed with `_` are SCSS partials (not output).
-- **`src/assets/js/main.js`** — Client-side JS (no bundler). `<time>` date localization and the existing theme toggle.
+- **`src/assets/css/`** — SCSS source. `critical.scss` and `base.scss` are compiled and **inlined** in `<head>`. Other stylesheet entrypoints compile to `dist/css/`, such as `fonts.scss`. Files prefixed with `_` are SCSS partials (not output).
+- **`src/assets/js/main.js`** — Client-side JS (no bundler). `<time>` date localization.
 
 ### CSS build (`build/css.js`)
 
@@ -44,7 +44,7 @@ Central config handles:
 
 ### Blog
 
-Current blog posts are Markdown files in `src/blog/`, collected and sorted by `postDate`. The approved redesign replaces them with build-time Substack RSS data; see `docs/superpowers/specs/2026-04-03-website-redesign.md` when implementing that migration.
+Posts live on Substack. `src/_data/substack.js` fetches the RSS feed at build time and `build/substack.js` maps it to posts; the homepage shows the latest 5 and `/blog` shows all. If the feed fails, the build still succeeds without posts.
 
 ## ESLint Rules
 
@@ -65,7 +65,7 @@ Gebruik de `LSP`-tool voor JS-navigatie (go-to-definition, referenties, diagnost
 
 - **PostToolUse Write/Edit** → `lint-on-edit.sh`: draait automatisch `eslint --fix` op gewijzigde `.js`-bestanden
 
-## Planned Redesign Design System
+## Design System
 
 Spec: `docs/superpowers/specs/2026-04-03-website-redesign.md`
 
@@ -80,7 +80,8 @@ Spec: `docs/superpowers/specs/2026-04-03-website-redesign.md`
 | `--color-text-body` | `#aaaaaa` | 7.1:1 AAA | Lopende tekst, teasers |
 | `--color-text-muted` | `#999999` | 6.0:1 AA | Uppercase labels |
 | `--color-text-subtle` | `#888888` | 5.1:1 AA | Nav, metadata, datums |
-| `--color-accent` | `#e02020` | — | Links, CTA, rode lijn |
+| `--color-accent` | `#e02020` | 3.5:1 | Vlakken, randen, rode lijn; niet voor tekst |
+| `--color-accent-text` | `#ff4d4d` | 5.1:1 AA | Links, CTA-tekst, actieve nav |
 | `--color-bg` | `#1e1e1e` | — | Paginaachtergrond |
 | `--color-border` | `#2a2a2a` | — | Subtiele scheidingen |
 

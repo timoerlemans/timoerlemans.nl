@@ -34,3 +34,24 @@
   to = "https://tim.oerlemans.dev/:splat"
   status = 301
   force = true
+
+# Oude blogposts, tot er een definitieve bestemming is
+[[redirects]]
+  from = "/blog/2021-09-22/the-science-of-getting-started/"
+  to = "/blog/"
+  status = 302
+
+[[redirects]]
+  from = "/blog/2021-09-23/book-review-breach-of-peace/"
+  to = "/blog/"
+  status = 302
+
+[[redirects]]
+  from = "/blog/2024/onbevooroordeelde-nieuwsgierigheid/"
+  to = "/blog/"
+  status = 302
+
+[[redirects]]
+  from = "/blog/2024/wat-te-doen-als-je-vast-zit/"
+  to = "/blog/"
+  status = 302
