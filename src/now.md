@@ -7,18 +7,10 @@ description: 'Waar Tim Oerlemans nu mee bezig is.'
 
 <h1>Nu</h1>
 <hr class="rule">
-<time class="now-meta" datetime="{{ lastUpdated }}">Bijgewerkt op {{ lastUpdated | date('d MMMM yyyy', 'nl') }}</time>
+<p class="now-meta">Bijgewerkt op <time datetime="{{ lastUpdated }}">{{ lastUpdated | date('d MMMM yyyy', 'nl') }}</time></p>
 
 *Geïnspireerd door [nownownow.com](https://nownownow.com).*
 
 ## Aan het werk
 
 Ik werk als front-end developer bij [Van Spaendonck](https://www.vanspaendonck.nl/) in Tilburg.
-
-## Aan het lezen
-
-*Vul hier in wat je momenteel leest.*
-
-## Aan het luisteren
-
-*Vul hier in wat je momenteel luistert.*

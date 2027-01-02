@@ -5,8 +5,8 @@
   "type": "module",
   "main": "eleventy.config.js",
   "scripts": {
-    "start": "NODE_ENV=development npx eleventy --serve",
-    "production": "NODE_ENV=production npx eleventy",
+    "start": "NODE_ENV=development eleventy --serve",
+    "production": "NODE_ENV=production eleventy",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "vitest run"
@@ -14,25 +14,25 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.28.2",
+  "packageManager": "pnpm@12.10.1",
   "engines": {
     "node": ">=24.0.0"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy": "^3.2.0",
     "clean-css": "^5.3.3",
-    "date-fns": "^4.1.0",
-    "markdown-it": "^14.1.1",
-    "markdown-it-attrs": "^4.1.6",
+    "date-fns": "^4.4.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-attrs": "^5.0.1",
     "modern-normalize": "^3.0.1",
     "rss-parser": "^3.13.0",
-    "sass": "^1.43.2"
+    "sass": "^2.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@fontsource/playfair-display": "^5.2.8",
     "@fontsource/roboto-slab": "^5.2.8",
-    "eslint": "^10.0.0",
-    "vitest": "^4.0.18"
+    "eslint": "^10.16.0",
+    "vitest": "^5.0.3"
   }
 }
