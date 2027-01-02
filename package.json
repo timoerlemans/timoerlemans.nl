@@ -25,10 +25,13 @@
     "markdown-it": "^15.0.3",
     "markdown-it-attrs": "^5.0.1",
     "modern-normalize": "^3.0.1",
+    "rss-parser": "^3.13.0",
     "sass": "^2.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource/playfair-display": "^5.2.8",
+    "@fontsource/roboto-slab": "^5.2.8",
     "eslint": "^10.16.0",
     "vitest": "^5.0.3"
   }

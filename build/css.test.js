@@ -63,7 +63,7 @@ describe('CSS build through Eleventy', () => {
     await site.write();
     expect(readOutput('index.html')).toContain('Tim Oerlemans');
     expect(readOutput('index.html')).toContain('<style>');
-    expect(readOutput('blog/index.html')).toContain('Blogposts');
+    expect(readOutput('blog/index.html')).toContain('<h1>Blog</h1>');
   }, 60000);
 
   it('delivers inline and file CSS using the configured directories, excluding partials', async () => {

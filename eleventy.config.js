@@ -1,5 +1,4 @@
 import { setupCssBuild } from './build/css.js';
-import sortBlogPostsByDate from './src/_utils/sort-blogposts-by-date.js';
 import { format } from 'date-fns';
 import { nl } from 'date-fns/locale/nl';
 import { enUS } from 'date-fns/locale/en-US';
@@ -16,14 +15,12 @@ export default config => {
     config.addPassthroughCopy('./src/assets/js/');
     config.addPassthroughCopy('./src/assets/img/');
 
-    config.addCollection('blog',
-        collection => sortBlogPostsByDate(collection));
-
     const localeMap = { nl, en: enUS };
     config.addFilter('date', function (date, dateFormat, lang) {
         const locale = localeMap[lang];
         return format(date, dateFormat, locale ? { locale } : undefined);
     });
+    config.addFilter('first', (arr, n) => Array.isArray(arr) ? arr.slice(0, n) : []);
 
     // html: true is intentional - content is trusted (site owner only)
     // Required for: Nunjucks templating in .md files and markdown-it-attrs plugin

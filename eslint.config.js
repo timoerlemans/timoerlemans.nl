@@ -8,6 +8,7 @@ export default [
       sourceType: 'module',
       globals: {
         process: 'readonly',
+        console: 'readonly',
         document: 'readonly',
         window: 'readonly',
         localStorage: 'readonly',
